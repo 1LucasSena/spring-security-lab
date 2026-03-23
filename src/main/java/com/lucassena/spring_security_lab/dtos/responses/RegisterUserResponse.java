@@ -1,4 +1,4 @@
-package com.lucassena.spring_security_lab.dto.response;
+package com.lucassena.spring_security_lab.dtos.responses;
 
 public record RegisterUserResponse(
     String name,

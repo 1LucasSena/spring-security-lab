@@ -1,4 +1,4 @@
-package com.lucassena.spring_security_lab.dto.request;
+package com.lucassena.spring_security_lab.dtos.requests;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

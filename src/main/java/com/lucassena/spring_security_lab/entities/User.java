@@ -1,4 +1,4 @@
-package com.lucassena.spring_security_lab.entity;
+package com.lucassena.spring_security_lab.entities;
 
 import java.util.Collection;
 import java.util.List;

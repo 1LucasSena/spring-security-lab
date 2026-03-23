@@ -1,4 +1,4 @@
-package com.lucassena.spring_security_lab.controller;
+package com.lucassena.spring_security_lab.controllers;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
