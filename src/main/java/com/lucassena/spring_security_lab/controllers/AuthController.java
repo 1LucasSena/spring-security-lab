@@ -8,6 +8,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
+import com.lucassena.spring_security_lab.configs.TokenConfig;
 import com.lucassena.spring_security_lab.dtos.requests.LoginRequest;
 import com.lucassena.spring_security_lab.dtos.requests.RegisterUserRequest;
 import com.lucassena.spring_security_lab.dtos.responses.LoginResponse;
@@ -25,11 +26,14 @@ public class AuthController {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder; 
     private final AuthenticationManager authenticationManager;
+    private final TokenConfig tokenConfig;
    
-    public AuthController(UserRepository userRepository, PasswordEncoder passwordEncoder, AuthenticationManager authenticationManager) {
+    public AuthController(UserRepository userRepository, PasswordEncoder passwordEncoder, 
+                            AuthenticationManager authenticationManager, TokenConfig tokenConfig) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.authenticationManager = authenticationManager;
+        this.tokenConfig = tokenConfig;
     }
 
     @PostMapping("/login")
@@ -39,8 +43,11 @@ public class AuthController {
                                                                                                 request.password());
         
         Authentication authentication = authenticationManager.authenticate(userAndPass);
+
+        User user = (User) authentication.getPrincipal();
+        String token = tokenConfig.generateToken(user);
         
-        return null; 
+        return ResponseEntity.ok(new LoginResponse(token));
     }
     
     @PostMapping("/register")
